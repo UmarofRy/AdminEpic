@@ -226,13 +226,12 @@ const Home = () => {
           
           <div className="leaderboards-grid">
             {[
-              { title: "Eng Ko'p O'ldirgan", data: leaderboards.kills, icon: "⚔️" },
-              { title: "Eng Ko'p O'ynagan", data: leaderboards.playtime, icon: "⏰" },
-              { title: "Eng Boy", data: leaderboards.coins, icon: "💰" }
+              { title: "Eng Ko'p O'ldirgan", data: leaderboards.kills },
+              { title: "Eng Ko'p O'ynagan", data: leaderboards.playtime },
+              { title: "Eng Boy", data: leaderboards.coins }
             ].map((board, boardIndex) => (
               <div key={boardIndex} className="leaderboard-card">
                 <h3 className="leaderboard-header">
-                  <span className="leaderboard-icon">{board.icon}</span>
                   {board.title}
                 </h3>
                 <div className="leaderboard-list">

@@ -41,7 +41,6 @@ const Donate = () => {
             'Kit VIP har 24 soatda',
             'Telegram bot orqali server statistika'
           ],
-          icon: '💎',
           color: '#FFD700',
           popular: false,
           discount: 33
@@ -489,7 +488,7 @@ const Donate = () => {
                 onClick={() => setSelectedPackage(null)}
                 className="modal-close"
               >
-                ×
+                ��
               </button>
             </div>
             
