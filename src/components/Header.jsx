@@ -46,14 +46,14 @@ const Header = () => {
   };
 
   const navigation = [
-    { name: 'Bosh sahifa', href: '/', icon: '🏠' },
-    { name: 'O\'yinchilar', href: '/players', icon: '👥' },
-    { name: 'Qoidalar', href: '/rules', icon: '📋' },
-    { name: 'Do\'kon', href: '/donate', icon: '🛒' },
-    { name: 'Jamoa', href: '/team', icon: '👨‍💼' },
-    { name: 'Blog', href: '/blog', icon: '📰' },
-    { name: 'Reyting', href: '/leaderboard', icon: '🏆' },
-    { name: 'Aloqa', href: '/contact', icon: '📞' },
+    { name: 'Bosh sahifa', href: '/' },
+    { name: 'O\'yinchilar', href: '/players' },
+    { name: 'Qoidalar', href: '/rules' },
+    { name: 'Do\'kon', href: '/donate' },
+    { name: 'Jamoa', href: '/team' },
+    { name: 'Blog', href: '/blog' },
+    { name: 'Reyting', href: '/leaderboard' },
+    { name: 'Aloqa', href: '/contact' },
   ];
 
   const copyServerIP = async () => {
