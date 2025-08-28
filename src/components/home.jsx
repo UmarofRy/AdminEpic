@@ -4,24 +4,16 @@ import '../styles/Home.css';
 
 const Home = () => {
   const [serverStatus, setServerStatus] = useState(null);
-  const [leaderboards, setLeaderboards] = useState({
-    kills: [],
-    playtime: [],
-    coins: []
-  });
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     fetchServerStatus();
-    fetchLeaderboards();
-    
     const interval = setInterval(fetchServerStatus, 30000);
     return () => clearInterval(interval);
   }, []);
 
   const fetchServerStatus = async () => {
     try {
-      // Using correct API endpoint for epicmine.fun
       const response = await fetch('https://api.mcsrvstat.us/3/epicmine.fun');
       const data = await response.json();
       setServerStatus(data);
@@ -32,28 +24,9 @@ const Home = () => {
         online: true,
         players: { online: 45, max: 100 }
       });
+    } finally {
+      setLoading(false);
     }
-  };
-
-  const fetchLeaderboards = async () => {
-    setLeaderboards({
-      kills: [
-        { username: 'ProGamer_UZ', value: 1247, avatar: 'https://crafatar.com/avatars/853c80ef-3c37-49fd-aa49-938b674adae6?size=64' },
-        { username: 'EpikMiner', value: 1156, avatar: 'https://crafatar.com/avatars/069a79f4-44e9-4726-a5be-fca90e38aaf5?size=64' },
-        { username: 'BestPlayer', value: 998, avatar: 'https://crafatar.com/avatars/61699b2e-d327-4a01-9f1e-0ea8c3f06bc6?size=64' }
-      ],
-      playtime: [
-        { username: 'TimePlayer', value: '245s 12d', avatar: 'https://crafatar.com/avatars/853c80ef-3c37-49fd-aa49-938b674adae6?size=64' },
-        { username: 'ActiveGamer', value: '198s 8d', avatar: 'https://crafatar.com/avatars/069a79f4-44e9-4726-a5be-fca90e38aaf5?size=64' },
-        { username: 'PlayerUZ', value: '156s 4d', avatar: 'https://crafatar.com/avatars/61699b2e-d327-4a01-9f1e-0ea8c3f06bc6?size=64' }
-      ],
-      coins: [
-        { username: 'RichPlayer', value: '12,450 tanga', avatar: 'https://crafatar.com/avatars/853c80ef-3c37-49fd-aa49-938b674adae6?size=64' },
-        { username: 'Millioner', value: '9,800 tanga', avatar: 'https://crafatar.com/avatars/069a79f4-44e9-4726-a5be-fca90e38aaf5?size=64' },
-        { username: 'CoinMaster', value: '7,650 tanga', avatar: 'https://crafatar.com/avatars/61699b2e-d327-4a01-9f1e-0ea8c3f06bc6?size=64' }
-      ]
-    });
-    setLoading(false);
   };
 
   const copyServerIP = async () => {
@@ -64,6 +37,100 @@ const Home = () => {
       console.error('Nusxalashda xatolik:', error);
     }
   };
+
+  const serverModes = [
+    {
+      id: 'anarxiya',
+      title: 'Anarxiya',
+      description: 'Qoidasiz survival rejim - har kim o\'zi uchun kurashadi',
+      features: [
+        'PvP zonasi',
+        'Raid imkoniyati',
+        'Tez resurs yig\'ish',
+        'Clan tizimi',
+        'Ekonomika'
+      ],
+      status: 'active',
+      players: '23/50',
+      icon: 'A'
+    },
+    {
+      id: 'boxpvp',
+      title: 'BoxPVP',
+      description: 'Tez-tez jang va strategik o\'yin rejimi',
+      features: [
+        'Tezkor janglar',
+        'Kit tizimi',
+        'Reyting tizimi',
+        'Turnirlar',
+        'Mukofotlar'
+      ],
+      status: 'active',
+      players: '15/30',
+      icon: 'B'
+    },
+    {
+      id: 'battle-royale',
+      title: 'Battle Royale',
+      description: 'Oxirgi omon qolgan g\'olib bo\'ladi',
+      features: [
+        'Katta xarita',
+        '100 o\'yinchi',
+        'Shrinking zone',
+        'Loot tizimi',
+        'Squad rejimi'
+      ],
+      status: 'coming-soon',
+      players: 'Tez orada',
+      icon: 'BR'
+    }
+  ];
+
+  const features = [
+    {
+      title: 'Kechikishsiz O\'yin',
+      description: 'Yuqori unumdorlik va barqaror server',
+      icon: (
+        <svg fill="currentColor" viewBox="0 0 20 20">
+          <path d="M13 8V5a3 3 0 00-6 0v3H5a1 1 0 00-1 1v8a1 1 0 001 1h10a1 1 0 001-1V9a1 1 0 00-1-1h-2zM9 5a1 1 0 112 0v3H9V5z" />
+        </svg>
+      )
+    },
+    {
+      title: 'Xavfsiz Muhit',
+      description: 'Anti-cheat va professional moderatorlar',
+      icon: (
+        <svg fill="currentColor" viewBox="0 0 20 20">
+          <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      )
+    },
+    {
+      title: 'Kunlik Mukofotlar',
+      description: 'Har kuni bonuslar va sovrinlar',
+      icon: (
+        <svg fill="currentColor" viewBox="0 0 20 20">
+          <path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+        </svg>
+      )
+    },
+    {
+      title: 'Faol Hamjamiyat',
+      description: 'O\'zbek tilida qo\'llab-quvvatlash',
+      icon: (
+        <svg fill="currentColor" viewBox="0 0 20 20">
+          <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z" />
+        </svg>
+      )
+    }
+  ];
+
+  const stats = [
+    { number: '500+', label: 'Ro\'yxatdan o\'tgan o\'yinchilar' },
+    { number: '24/7', label: 'Server ishlash vaqti' },
+    { number: '99.9%', label: 'Uptime kafolati' },
+    { number: '1.20.x', label: 'Minecraft versiyasi' }
+  ];
 
   if (loading) {
     return (
@@ -80,7 +147,6 @@ const Home = () => {
     <div className="home-container">
       {/* Hero Section */}
       <section className="hero-section">
-        {/* Background */}
         <div className="hero-background">
           <div className="hero-overlay"></div>
           <img 
@@ -90,7 +156,6 @@ const Home = () => {
           />
         </div>
 
-        {/* Content */}
         <div className="hero-content">
           <div className="hero-logo-container">
             <div className="hero-logo-icon">E</div>
@@ -155,6 +220,52 @@ const Home = () => {
         </div>
       </section>
 
+      {/* Server Modes Section */}
+      <section className="server-modes-section">
+        <div className="server-modes-container">
+          <div className="server-modes-header">
+            <h2 className="server-modes-title">O'yin Rejimlari</h2>
+            <p className="server-modes-subtitle">
+              Har xil o'yin uslublariga mos keladigan rejimlarni tanlang
+            </p>
+          </div>
+          
+          <div className="server-modes-grid">
+            {serverModes.map((mode) => (
+              <div key={mode.id} className={`server-mode-card ${mode.status === 'coming-soon' ? 'coming-soon' : ''}`}>
+                <div className="server-mode-icon">{mode.icon}</div>
+                <h3 className="server-mode-title">{mode.title}</h3>
+                <p className="server-mode-description">{mode.description}</p>
+                
+                <div className={`server-mode-status ${mode.status}`}>
+                  {mode.status === 'active' ? 'Faol' : 'Qo\'shilishi kutilmoqda'}
+                </div>
+                
+                <ul className="server-mode-features">
+                  {mode.features.map((feature, index) => (
+                    <li key={index} className="server-mode-feature">
+                      <span className="feature-check">✓</span>
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+                
+                <div style={{ marginBottom: '1rem', color: 'var(--text-secondary)', fontSize: '0.875rem' }}>
+                  O'yinchilar: {mode.players}
+                </div>
+                
+                <button 
+                  className="server-mode-button" 
+                  disabled={mode.status === 'coming-soon'}
+                >
+                  {mode.status === 'active' ? 'O\'ynash' : 'Tez orada'}
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Features Section */}
       <section className="features-section">
         <div className="features-container">
@@ -164,44 +275,7 @@ const Home = () => {
           </div>
           
           <div className="features-grid">
-            {[
-              {
-                icon: (
-                  <svg fill="currentColor" viewBox="0 0 20 20">
-                    <path d="M13 8V5a3 3 0 00-6 0v3H5a1 1 0 00-1 1v8a1 1 0 001 1h10a1 1 0 001-1V9a1 1 0 00-1-1h-2zM9 5a1 1 0 112 0v3H9V5z" />
-                  </svg>
-                ),
-                title: "Kechikishsiz O'yin",
-                description: "Yuqori unumdorlik va barqaror server"
-              },
-              {
-                icon: (
-                  <svg fill="currentColor" viewBox="0 0 20 20">
-                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                ),
-                title: "Xavfsiz Muhit",
-                description: "Anti-cheat va professional moderatorlar"
-              },
-              {
-                icon: (
-                  <svg fill="currentColor" viewBox="0 0 20 20">
-                    <path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
-                  </svg>
-                ),
-                title: "Kunlik Mukofotlar",
-                description: "Har kuni bonuslar va sovrinlar"
-              },
-              {
-                icon: (
-                  <svg fill="currentColor" viewBox="0 0 20 20">
-                    <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z" />
-                  </svg>
-                ),
-                title: "Faol Hamjamiyat",
-                description: "O'zbek tilida qo'llab-quvvatlash"
-              }
-            ].map((feature, index) => (
+            {features.map((feature, index) => (
               <div key={index} className="feature-card">
                 <div className="feature-icon">
                   {feature.icon}
@@ -214,44 +288,18 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Leaderboards */}
-      <section className="leaderboards-section">
-        <div className="leaderboards-container">
-          <div className="leaderboards-header">
-            <h2 className="leaderboards-title">Eng Yaxshi O'yinchilar</h2>
-            <Link to="/leaderboard" className="view-all-link">
-              Barchasini Ko'rish →
-            </Link>
+      {/* Statistics Section */}
+      <section className="stats-section">
+        <div className="stats-container">
+          <div className="stats-header">
+            <h2 className="stats-title">Server Statistikalari</h2>
           </div>
           
-          <div className="leaderboards-grid">
-            {[
-              { title: "Eng Ko'p O'ldirgan", data: leaderboards.kills },
-              { title: "Eng Ko'p O'ynagan", data: leaderboards.playtime },
-              { title: "Eng Boy", data: leaderboards.coins }
-            ].map((board, boardIndex) => (
-              <div key={boardIndex} className="leaderboard-card">
-                <h3 className="leaderboard-header">
-                  {board.title}
-                </h3>
-                <div className="leaderboard-list">
-                  {board.data.map((player, index) => (
-                    <div key={player.username} className="leaderboard-item">
-                      <div className="leaderboard-rank">{index + 1}</div>
-                      <img 
-                        src={player.avatar} 
-                        alt={player.username}
-                        className="leaderboard-avatar"
-                      />
-                      <div className="leaderboard-content">
-                        <div className="leaderboard-name">{player.username}</div>
-                      </div>
-                      <div className="leaderboard-value">
-                        {player.value}
-                      </div>
-                    </div>
-                  ))}
-                </div>
+          <div className="stats-grid">
+            {stats.map((stat, index) => (
+              <div key={index} className="stat-card">
+                <div className="stat-number">{stat.number}</div>
+                <div className="stat-label">{stat.label}</div>
               </div>
             ))}
           </div>
