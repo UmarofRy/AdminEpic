@@ -50,8 +50,6 @@ const Header = () => {
     { name: 'O\'yinchilar', href: '/players', icon: '👥' },
     { name: 'Qoidalar', href: '/rules', icon: '📋' },
     { name: 'Do\'kon', href: '/donate', icon: '🛒' },
-    { name: 'Banlar', href: '/bans', icon: '🚫' },
-    { name: 'Xarita', href: '/map', icon: '🗺️' },
     { name: 'Jamoa', href: '/team', icon: '👨‍💼' },
     { name: 'Blog', href: '/blog', icon: '📰' },
     { name: 'Reyting', href: '/leaderboard', icon: '🏆' },

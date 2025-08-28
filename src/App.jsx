@@ -26,8 +26,6 @@ function App() {
             <Route path="/players" element={<Players />} />
             <Route path="/rules" element={<Rules />} />
             <Route path="/donate" element={<Donate />} />
-            <Route path="/bans" element={<Bans />} />
-            <Route path="/map" element={<Map />} />
             <Route path="/team" element={<Team />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/leaderboard" element={<Leaderboard />} />
