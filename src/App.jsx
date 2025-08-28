@@ -8,8 +8,6 @@ import Register from './components/Register';
 import Players from './components/Players';
 import Rules from './components/Rules';
 import Donate from './components/Donate';
-import Bans from './components/Bans';
-import Map from './components/Map';
 import Team from './components/Team';
 import Blog from './components/blog.jsx';
 import Leaderboard from './components/Leaderboard';
