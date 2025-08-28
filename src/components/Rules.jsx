@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
+import '../styles/Rules.css';
 
 const Rules = () => {
   const [selectedSection, setSelectedSection] = useState('umumiy');
 
   const ruleSections = {
     umumiy: {
-      title: "📋 Umumiy Qoidalar",
-      icon: "📋",
+      title: "Umumiy Qoidalar",
       rules: [
         {
           id: 1,
@@ -47,8 +47,7 @@ const Rules = () => {
       ]
     },
     oyinchi: {
-      title: "🎮 O'yin Qoidalari",
-      icon: "🎮",
+      title: "O'yin Qoidalari",
       rules: [
         {
           id: 4,
@@ -89,8 +88,7 @@ const Rules = () => {
       ]
     },
     texnik: {
-      title: "⚙️ Texnik Qoidalar",
-      icon: "⚙️",
+      title: "Texnik Qoidalar",
       rules: [
         {
           id: 7,
@@ -119,8 +117,7 @@ const Rules = () => {
       ]
     },
     jazo: {
-      title: "⚖️ Jazo Tizimi",
-      icon: "⚖️",
+      title: "Jazo Tizimi",
       rules: [
         {
           id: 9,
@@ -153,95 +150,84 @@ const Rules = () => {
   const sectionKeys = Object.keys(ruleSections);
 
   return (
-    <div className="min-h-screen bg-gray-900 text-white py-8">
-      <div className="max-w-7xl mx-auto px-4">
+    <div className="rules-container">
+      <div className="rules-content">
         {/* Header */}
-        <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-gradient">
-            📜 Server Qoidalari
-          </h1>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+        <div className="rules-header">
+          <h1 className="rules-title">Server Qoidalari</h1>
+          <p className="rules-subtitle">
             Barcha o'yinchilar uchun muhim! Bu qoidalar serverda tartib va tinchlikni saqlash uchun yaratilgan.
             Qoidalarni bilmaslik javobgarlikdan ozod qilmaydi.
           </p>
         </div>
 
         {/* Important Notice */}
-        <div className="card bg-gradient-to-r from-yellow-600 to-orange-600 mb-12 text-center">
-          <div className="flex items-center justify-center mb-4">
-            <svg className="w-12 h-12 text-white" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" />
-            </svg>
-          </div>
-          <h3 className="text-2xl font-bold mb-3">⚠️ MUHIM ESLATMA</h3>
-          <p className="text-lg">
+        <div className="rules-notice">
+          <svg className="notice-icon" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" />
+          </svg>
+          <h3 className="notice-title">MUHIM ESLATMA</h3>
+          <p className="notice-text">
             Serverda o'ynash orqali siz ushbu qoidalarni o'qib chiqqaningizni va rozi ekaningizni tasdiqlaysiz.
             Qoidalar buzilganda adminlar sizni ogohlantirmasdan jazo bera oladi.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-4 gap-8">
+        <div className="rules-layout">
           {/* Navigation */}
-          <div className="lg:col-span-1">
-            <div className="card sticky top-8">
-              <h3 className="text-xl font-bold mb-6 text-primary-400">Bo'limlar</h3>
-              <nav className="space-y-2">
-                {sectionKeys.map((key) => (
-                  <button
-                    key={key}
-                    onClick={() => setSelectedSection(key)}
-                    className={`w-full text-left p-4 rounded-lg transition-all duration-300 flex items-center gap-3 ${
-                      selectedSection === key
-                        ? 'bg-primary-500 text-white shadow-lg'
-                        : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
-                    }`}
-                  >
-                    <span className="text-2xl">{ruleSections[key].icon}</span>
-                    <span className="font-semibold">{ruleSections[key].title.replace(/^.+ /, '')}</span>
-                  </button>
-                ))}
-              </nav>
+          <div className="rules-navigation">
+            <h3 className="nav-title">Bo'limlar</h3>
+            <div className="nav-sections">
+              {sectionKeys.map((key) => (
+                <button
+                  key={key}
+                  onClick={() => setSelectedSection(key)}
+                  className={`nav-section-btn ${selectedSection === key ? 'active' : ''}`}
+                >
+                  <span className="nav-section-title">{ruleSections[key].title}</span>
+                </button>
+              ))}
             </div>
           </div>
 
           {/* Content */}
-          <div className="lg:col-span-3">
-            <div className="space-y-8">
-              <div className="flex items-center gap-4 mb-8">
-                <span className="text-4xl">{ruleSections[selectedSection].icon}</span>
-                <h2 className="text-3xl font-bold text-primary-400">
-                  {ruleSections[selectedSection].title}
-                </h2>
-              </div>
+          <div className="rules-content-area">
+            <div className="content-header">
+              <h2 className="content-title">
+                {ruleSections[selectedSection].title}
+              </h2>
+            </div>
 
+            <div className="content-rules">
               {ruleSections[selectedSection].rules.map((rule, index) => (
-                <div key={rule.id} className="card">
-                  <div className="flex items-start gap-4 mb-4">
-                    <div className="w-8 h-8 bg-primary-500 text-white rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0 mt-1">
-                      {index + 1}
-                    </div>
-                    <div className="flex-1">
-                      <h3 className="text-xl font-bold text-white mb-2">{rule.title}</h3>
-                      <p className="text-gray-300 mb-4">{rule.description}</p>
+                <div key={rule.id} className="rule-item">
+                  <div className="rule-header">
+                    <div className="rule-number">{index + 1}</div>
+                    <div className="rule-title-section">
+                      <h3 className="rule-title">{rule.title}</h3>
+                      <p className="rule-description">{rule.description}</p>
                     </div>
                   </div>
 
-                  <div className="ml-12">
-                    <h4 className="font-semibold text-primary-400 mb-3">📝 Batafsil tushuntirishlar:</h4>
-                    <ul className="space-y-2 mb-6">
+                  <div className="rule-content">
+                    <h4 className="rule-details-title">Batafsil tushuntirishlar:</h4>
+                    <ul className="rule-details-list">
                       {rule.details.map((detail, detailIndex) => (
-                        <li key={detailIndex} className="flex items-start gap-3 text-gray-300">
-                          <span className="text-primary-400 mt-1.5">•</span>
+                        <li key={detailIndex} className="rule-detail-item">
+                          <span className="detail-bullet">•</span>
                           <span>{detail}</span>
                         </li>
                       ))}
                     </ul>
 
-                    <div className="bg-red-900/30 border border-red-700 rounded-lg p-4">
-                      <h5 className="font-semibold text-red-400 mb-2 flex items-center gap-2">
-                        ⚖️ Jazo:
+                    <div className="rule-punishment">
+                      <h5 className="punishment-title">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
+                          <path d="M10 2L13.09 8.26L20 9L14 14.74L15.18 21.02L10 18L4.82 21.02L6 14.74L0 9L6.91 8.26L10 2Z" />
+                        </svg>
+                        Jazo:
                       </h5>
-                      <p className="text-red-300">{rule.punishment}</p>
+                      <p className="punishment-text">{rule.punishment}</p>
                     </div>
                   </div>
                 </div>
@@ -251,39 +237,41 @@ const Rules = () => {
         </div>
 
         {/* Appeal Section */}
-        <div className="mt-16 card bg-gradient-to-r from-blue-600 to-purple-600">
-          <div className="text-center">
-            <h3 className="text-2xl font-bold mb-4">🔄 Murojaatlar</h3>
-            <p className="text-lg mb-6 opacity-90">
-              Agar siz jazoga rozi bo'lmasangiz yoki noto'g'ri jazo olgan deb hisoblasangiz, 
-              administratorlarga murojaat qila olasiz.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a 
-                href="https://t.me/GN_UMAROV" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="bg-white text-blue-600 font-bold py-3 px-6 rounded-lg hover:bg-gray-100 transition-all duration-300 flex items-center gap-2 justify-center"
-              >
-                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 0C5.374 0 0 5.373 0 12s5.374 12 12 12 12-5.373 12-12S18.626 0 12 0zm5.568 8.16c-.169 1.858-.896 6.728-.896 6.728-.302 1.617-1.124 1.913-1.124 1.913s-.896.297-1.617-.302c-.896-.598-4.066-2.712-4.066-2.712s-.299-.3 0-.599c1.124-1.121 2.712-2.712 3.608-3.608.599-.598.3-.896-.3-.299-1.124.896-4.365 2.712-4.365 2.712s-.598.3-1.421.3c-.599 0-1.617-.302-1.617-.302s-1.124-.599.599-1.124c4.066-1.421 8.729-3.906 8.729-3.906s1.124-.896 1.124 0z"/>
-                </svg>
-                Telegram orqali Murojaat
-              </a>
-              <a 
-                href="/contact" 
-                className="border-2 border-white text-white font-bold py-3 px-6 rounded-lg hover:bg-white hover:text-blue-600 transition-all duration-300"
-              >
-                Rasmiy Murojaat Yo'li
-              </a>
-            </div>
+        <div className="appeal-section">
+          <h3 className="appeal-title">Murojaatlar</h3>
+          <p className="appeal-description">
+            Agar siz jazoga rozi bo'lmasangiz yoki noto'g'ri jazo olgan deb hisoblasangiz, 
+            administratorlarga murojaat qila olasiz.
+          </p>
+          <div className="appeal-actions">
+            <a 
+              href="https://t.me/GN_UMAROV" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="appeal-button primary"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0C5.374 0 0 5.373 0 12s5.374 12 12 12 12-5.373 12-12S18.626 0 12 0zm5.568 8.16c-.169 1.858-.896 6.728-.896 6.728-.302 1.617-1.124 1.913-1.124 1.913s-.896.297-1.617-.302c-.896-.598-4.066-2.712-4.066-2.712s-.299-.3 0-.599c1.124-1.121 2.712-2.712 3.608-3.608.599-.598.3-.896-.3-.299-1.124.896-4.365 2.712-4.365 2.712s-.598.3-1.421.3c-.599 0-1.617-.302-1.617-.302s-1.124-.599.599-1.124c4.066-1.421 8.729-3.906 8.729-3.906s1.124-.896 1.124 0z"/>
+              </svg>
+              Telegram orqali Murojaat
+            </a>
+            <a 
+              href="/contact" 
+              className="appeal-button secondary"
+            >
+              Rasmiy Murojaat Yo'li
+            </a>
           </div>
         </div>
 
-        {/* Last Updated */}
-        <div className="mt-12 text-center text-gray-500 text-sm">
-          <p>Qoidalar oxirgi marta yangilangan: 15-Yanvar, 2024</p>
-          <p className="mt-2">Qoidalar har doim o'zgarishi mumkin. Muntazam tekshirib turing!</p>
+        {/* Footer */}
+        <div className="rules-footer">
+          <p className="footer-text">
+            Qoidalar oxirgi marta yangilangan: <span className="footer-highlight">15-Yanvar, 2024</span>
+          </p>
+          <p className="footer-text">
+            Qoidalar har doim o'zgarishi mumkin. Muntazam tekshirib turing!
+          </p>
         </div>
       </div>
     </div>

@@ -46,16 +46,14 @@ const Header = () => {
   };
 
   const navigation = [
-    { name: 'Bosh sahifa', href: '/', icon: '🏠' },
-    { name: 'O\'yinchilar', href: '/players', icon: '👥' },
-    { name: 'Qoidalar', href: '/rules', icon: '📋' },
-    { name: 'Do\'kon', href: '/donate', icon: '🛒' },
-    { name: 'Banlar', href: '/bans', icon: '🚫' },
-    { name: 'Xarita', href: '/map', icon: '🗺️' },
-    { name: 'Jamoa', href: '/team', icon: '👨‍💼' },
-    { name: 'Blog', href: '/blog', icon: '📰' },
-    { name: 'Reyting', href: '/leaderboard', icon: '🏆' },
-    { name: 'Aloqa', href: '/contact', icon: '📞' },
+    { name: 'Bosh sahifa', href: '/' },
+    { name: 'O\'yinchilar', href: '/players' },
+    { name: 'Qoidalar', href: '/rules' },
+    { name: 'Do\'kon', href: '/donate' },
+    { name: 'Jamoa', href: '/team' },
+    { name: 'Blog', href: '/blog' },
+    { name: 'Reyting', href: '/leaderboard' },
+    { name: 'Aloqa', href: '/contact' },
   ];
 
   const copyServerIP = async () => {
@@ -114,7 +112,6 @@ const Header = () => {
                 to={item.href}
                 className={`nav-link ${location.pathname === item.href ? 'active' : ''}`}
               >
-                <span>{item.icon}</span>
                 {item.name}
               </Link>
             ))}
@@ -134,7 +131,6 @@ const Header = () => {
                     to={item.href}
                     className={`dropdown-link ${location.pathname === item.href ? 'active' : ''}`}
                   >
-                    <span>{item.icon}</span>
                     {item.name}
                   </Link>
                 ))}
@@ -216,7 +212,6 @@ const Header = () => {
                 className={`mobile-nav-link ${location.pathname === item.href ? 'active' : ''}`}
                 onClick={() => setIsMenuOpen(false)}
               >
-                <span>{item.icon}</span>
                 {item.name}
               </Link>
             ))}
