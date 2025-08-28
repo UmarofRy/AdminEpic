@@ -112,7 +112,6 @@ const Header = () => {
                 to={item.href}
                 className={`nav-link ${location.pathname === item.href ? 'active' : ''}`}
               >
-                <span>{item.icon}</span>
                 {item.name}
               </Link>
             ))}
@@ -132,7 +131,6 @@ const Header = () => {
                     to={item.href}
                     className={`dropdown-link ${location.pathname === item.href ? 'active' : ''}`}
                   >
-                    <span>{item.icon}</span>
                     {item.name}
                   </Link>
                 ))}
@@ -214,7 +212,6 @@ const Header = () => {
                 className={`mobile-nav-link ${location.pathname === item.href ? 'active' : ''}`}
                 onClick={() => setIsMenuOpen(false)}
               >
-                <span>{item.icon}</span>
                 {item.name}
               </Link>
             ))}
